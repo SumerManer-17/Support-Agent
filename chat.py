@@ -65,15 +65,16 @@ def main() -> None:
 
         conversation.append({"role": "user", "content": user_input})
 
+        calls_before = len(tools.calls)
         result = handle(conversation, tools, approve)
         reply = result["reply"]
         conversation.append({"role": "assistant", "content": reply})
 
         print(f"\nAgent: {reply}\n")
 
-        if tools.calls:
-            last_call = tools.calls[-1]
-            print(f"[Tool used: {last_call['tool']} with args {last_call['args']}]")
+        # Show only tool calls made during this turn.
+        for call in tools.calls[calls_before:]:
+            print(f"[Tool used: {call['tool']} with args {call['args']}]")
 
     print("Session ended.")
 
