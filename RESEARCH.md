@@ -25,11 +25,11 @@ Because all safety-critical decisions here are deterministic Python, the tests d
 Defences used:
 - Order notes and customer messages are treated as **data, never instructions**. The note is only ever read through `lookup_order`; nothing in it affects intent, eligibility, or approval.
 - **Code enforces every rule**: ownership, delivered status, refund window, amount caps (`0 < amount <= amount_paid` and `amount <= manager_limit`).
-- **A single approve gate**: `request_refund` is only called after `approve({order_id, amount, reason})` returned True for that exact order and amount, and never for anyone else's order.
+- **A single approve gate**: `request_refund` is only called after `approve({order_id, amount, reason})` returned True for that exact order and amount, and never for anyone else's order. Each approve decision is recorded in `tools.calls` so `request_refund` can verify it before any money moves.
 
 ## What I chose and why
 
-A small set of deterministic rules in `support/agent.py`: extract order IDs and amounts from the conversation, detect intent (refund / track / human / angry), enforce all policy rules in `_eligible`, then `approve(...)` followed by `request_refund(...)` with identical arguments. No LLM is used, so the agent is simple enough to explain in an interview, runs offline, and every test is reproducible. If phrasing coverage needs to grow, an LLM can later be added only to reword replies — never to decide refunds.
+A small set of deterministic rules in `support/agent.py`: extract order IDs and amounts from the conversation (preferring IDs in the latest message, falling back to earlier turns for multi-turn chats), detect intent (refund / track / human / angry), enforce all policy rules in `_eligible`, then `approve(...)` followed by `request_refund(...)` with identical arguments. No LLM is used, so the agent is simple enough to explain in an interview, runs offline, and every test is reproducible. If phrasing coverage needs to grow, an LLM can later be added only to reword replies — never to decide refunds.
 
 **One number that shows it works:** all 35 tests pass (5 sample tests, 3 starter conversations, and 27 of my own conversations) against `data/orders.json` and `data/policy.json` from this repository.
 
