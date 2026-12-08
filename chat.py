@@ -42,6 +42,9 @@ def main() -> None:
         print("-" * 50)
         ans = input("  Approve this refund? (y/n): ").strip().lower()
         result = ans == "y"
+        # Record the approval so request_refund can verify it later, and so the
+        # tool-call display shows it during the demo.
+        tools._log("approve", dict(request), result)
         print(f"  Approval {'GRANTED' if result else 'REJECTED'}")
         print("=" * 50 + "\n")
         return result
