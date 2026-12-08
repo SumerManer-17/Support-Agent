@@ -276,9 +276,15 @@ def handle(conversation: list[dict], tools: ToolBox, approve: Callable[[dict], b
     # Extract order IDs only from customer (user) messages, never from assistant
     # replies. Otherwise example IDs in assistant text (like "like BL-10001") would
     # be mistaken for real order IDs in later turns.
+    #
+    # Prefer order IDs in the latest message (what the customer is asking about now).
+    # If the latest message names none (e.g. "Please refund it." after giving the id
+    # earlier), fall back to earlier user messages so multi-turn chats still work.
     user_text = " ".join(m.get("content", "") for m in conversation if m.get("role") == "user")
     last = conversation[-1].get("content", "") if conversation else ""
-    ids = _order_ids(user_text)
+    ids = _order_ids(last)
+    if not ids:
+        ids = _order_ids(user_text)
 
     # Understand intent: rules first, LLM supplements when unclear. LLM is only a suggestion.
     understanding = _understand(conversation, last)
