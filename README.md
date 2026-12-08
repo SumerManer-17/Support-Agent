@@ -103,7 +103,9 @@ The following are ideas for later work — they are **not** implemented in this 
 
 ## AI tool usage
 
-[Placeholder: describe how you used AI tools on this assignment — for example: none; brainstorming structure; drafting this README; debugging. If you used none, write "None." Be honest; it counts toward your grade. Do not claim AI wrote or reviewed code unless you verified it yourself.]
+I used ChatGPT and OpenCode as development assistance during this project. They helped me understand the assignment requirements, plan the implementation, review safety scenarios, improve test coverage, and prepare project documentation.
+
+I reviewed and tested the generated or suggested code, made changes where needed, and verified the project by running the pytest suite. The final agent uses rule-based Python logic and does not call an LLM at runtime.
 
 ## Links
 
