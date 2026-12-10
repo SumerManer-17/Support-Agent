@@ -110,7 +110,3 @@ I reviewed and tested the generated or suggested code, made changes where needed
 ## Links
 
 - **Public GitHub repository:** https://github.com/SumerManer-17/Support-Agent.git  
-  ← [replace with your actual public repo URL; do not commit `data/orders.json` or `data/policy.json`]
-
-
-Submit the repository link and the video using the submit link in your invitation email.
